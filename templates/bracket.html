@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}My Bracket · CWS Bracket Challenge{% endblock %}
+
+{% macro team_radio(field, key, checked, disabled) %}
+  {% set t = TEAMS[key] %}
+  <label class="pick {{ 'correct' if results.get(field) == key and checked }} {{ 'actual' if results.get(field) == key }}">
+    <input type="radio" name="{{ field }}" value="{{ key }}" {{ 'checked' if checked }} {{ 'disabled' if disabled }} required>
+    <span class="seed">{{ '#' ~ t.seed if t.seed else '' }}</span>
+    {{ t.name }} <span class="record">({{ t.record }})</span>
+    {% if results.get(field) == key %}<span class="badge">✔ won</span>{% endif %}
+  </label>
+{% endmacro %}
+
+{% block content %}
+<h1>My Bracket</h1>
+{% if locked %}
+  <p class="locked-note">🔒 Brackets locked at first pitch (June 12, 2:00 PM ET). Your picks are shown below.</p>
+{% else %}
+  <p class="muted">You can edit your picks until <strong>Friday, June 12 at 2:00 PM ET</strong>.</p>
+{% endif %}
+
+<form method="post" id="bracket-form">
+  <div class="grid2">
+    <div class="card">
+      <h2>Bracket 1 — Opening games <span class="pts">1 pt each</span></h2>
+      <fieldset>
+        <legend>{{ GAMES['g1'].label }}</legend>
+        {% for k in GAMES['g1'].teams %}{{ team_radio('g1', k, picks['g1'] == k, locked) }}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>{{ GAMES['g2'].label }}</legend>
+        {% for k in GAMES['g2'].teams %}{{ team_radio('g2', k, picks['g2'] == k, locked) }}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Bracket 1 winner — reaches the Finals <span class="pts">3 pts</span></legend>
+        {% for k in BRACKET1 %}{{ team_radio('b1_winner', k, picks['b1_winner'] == k, locked) }}{% endfor %}
+      </fieldset>
+    </div>
+
+    <div class="card">
+      <h2>Bracket 2 — Opening games <span class="pts">1 pt each</span></h2>
+      <fieldset>
+        <legend>{{ GAMES['g3'].label }}</legend>
+        {% for k in GAMES['g3'].teams %}{{ team_radio('g3', k, picks['g3'] == k, locked) }}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>{{ GAMES['g4'].label }}</legend>
+        {% for k in GAMES['g4'].teams %}{{ team_radio('g4', k, picks['g4'] == k, locked) }}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Bracket 2 winner — reaches the Finals <span class="pts">3 pts</span></legend>
+        {% for k in BRACKET2 %}{{ team_radio('b2_winner', k, picks['b2_winner'] == k, locked) }}{% endfor %}
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 National Champion <span class="pts">5 pts</span></h2>
+    <p class="muted">Must be one of your two bracket winners.</p>
+    <div id="champion-options" class="champ-row">
+      {% for k in TEAMS %}{{ team_radio('champion', k, picks['champion'] == k, locked) }}{% endfor %}
+    </div>
+  </div>
+
+  {% if not locked %}
+    <button type="submit" class="big">Save my bracket</button>
+  {% endif %}
+</form>
+
+<script>
+// Champion must be one of the chosen bracket winners.
+(function () {
+  const form = document.getElementById('bracket-form');
+  if (!form) return;
+  const locked = {{ 'true' if locked else 'false' }};
+  function refresh() {
+    const b1 = form.querySelector('input[name="b1_winner"]:checked');
+    const b2 = form.querySelector('input[name="b2_winner"]:checked');
+    const allowed = new Set([b1 && b1.value, b2 && b2.value].filter(Boolean));
+    form.querySelectorAll('input[name="champion"]').forEach(input => {
+      const ok = allowed.size === 0 || allowed.has(input.value);
+      input.closest('label').classList.toggle('dim', !ok);
+      input.disabled = locked || !ok;
+      if (!ok) input.checked = false;
+    });
+  }
+  form.querySelectorAll('input[name="b1_winner"], input[name="b2_winner"]')
+      .forEach(i => i.addEventListener('change', refresh));
+  refresh();
+})();
+</script>
+{% endblock %}

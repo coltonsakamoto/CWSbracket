@@ -1,0 +1,78 @@
+:root {
+  --navy: #14213d;
+  --red: #b22222;
+  --gold: #fca311;
+  --bg: #f4f4f2;
+  --card: #ffffff;
+  --line: #e2e2dd;
+  --muted: #6b7280;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: #1f2430;
+  line-height: 1.5;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--navy); color: #fff; }
+.nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 16px; gap: 8px; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+nav a { color: #dbe2f0; text-decoration: none; font-size: 0.95rem; }
+nav a:hover { color: #fff; }
+nav a.cta { background: var(--gold); color: var(--navy); padding: 5px 12px; border-radius: 6px; font-weight: 600; }
+.who { color: var(--gold); font-size: 0.9rem; }
+main { padding: 24px 16px 48px; }
+footer { color: var(--muted); font-size: 0.85rem; padding: 16px; text-align: center; }
+
+.hero { text-align: center; padding: 24px 0 8px; }
+.hero h1 { margin: 0 0 8px; color: var(--navy); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+.card.narrow { max-width: 420px; margin: 32px auto; }
+.card h2 { margin-top: 0; color: var(--navy); font-size: 1.15rem; }
+
+.teamlist { list-style: none; padding: 0; margin: 0; }
+.teamlist li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.teamlist li:last-child { border-bottom: 0; }
+.seed { display: inline-block; min-width: 2.2em; color: var(--red); font-weight: 700; font-size: 0.85rem; }
+.record, .muted { color: var(--muted); font-size: 0.88rem; }
+.pts { font-size: 0.75rem; color: #fff; background: var(--red); border-radius: 10px; padding: 2px 8px; vertical-align: middle; }
+
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; padding: 10px 12px; }
+legend { font-weight: 600; font-size: 0.92rem; color: var(--navy); padding: 0 6px; }
+label.pick { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+label.pick:hover { background: #f7f5ef; }
+label.pick.dim { opacity: 0.35; }
+label.pick.actual { background: #fdf6e3; }
+label.pick.correct { background: #e7f5e9; }
+.badge { margin-left: auto; font-size: 0.78rem; color: #1a7f37; font-weight: 600; }
+.champ-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px; }
+
+form label { display: block; margin: 12px 0; font-weight: 600; }
+input[type="text"], input[type="email"], input[type="password"], select {
+  display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; font-weight: 400;
+}
+input:not([type]) { display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; font-weight: 400; }
+button, .button {
+  display: inline-block; background: var(--navy); color: #fff; border: 0;
+  padding: 10px 20px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+}
+button:hover, .button:hover { background: #1d2f57; }
+button.big { font-size: 1.1rem; padding: 13px 28px; margin: 8px 0 24px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--navy); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:first-child + tr td { font-weight: 600; }
+
+.flash { background: #fff8e1; border: 1px solid #f0d98c; border-radius: 8px; padding: 4px 14px; margin-bottom: 16px; }
+.flash p { margin: 8px 0; }
+.locked-note { color: var(--red); font-weight: 600; }

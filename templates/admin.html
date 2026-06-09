@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin · CWS Bracket Challenge{% endblock %}
+{% block content %}
+<h1>Admin — Enter actual results</h1>
+<p class="muted">Set results as games finish; the leaderboard rescores instantly. Leave a field blank to mark it undecided.</p>
+<form method="post" class="card">
+  {% for gk, game in GAMES.items() %}
+  <label>{{ game.label }}
+    <select name="{{ gk }}">
+      <option value="">— undecided —</option>
+      {% for k in game.teams %}
+        <option value="{{ k }}" {{ 'selected' if results.get(gk) == k }}>{{ TEAMS[k].name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <label>Bracket 1 winner (reaches Finals)
+    <select name="b1_winner">
+      <option value="">— undecided —</option>
+      {% for k in BRACKET1 %}
+        <option value="{{ k }}" {{ 'selected' if results.get('b1_winner') == k }}>{{ TEAMS[k].name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Bracket 2 winner (reaches Finals)
+    <select name="b2_winner">
+      <option value="">— undecided —</option>
+      {% for k in BRACKET2 %}
+        <option value="{{ k }}" {{ 'selected' if results.get('b2_winner') == k }}>{{ TEAMS[k].name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>National Champion
+    <select name="champion">
+      <option value="">— undecided —</option>
+      {% for k, t in TEAMS.items() %}
+        <option value="{{ k }}" {{ 'selected' if results.get('champion') == k }}>{{ t.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Save results</button>
+</form>
+{% endblock %}

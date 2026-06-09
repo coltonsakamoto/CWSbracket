@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard · CWS Bracket Challenge{% endblock %}
+{% block content %}
+<h1>Leaderboard</h1>
+<p class="muted">
+  {{ decided_points }} of {{ MAX_POINTS }} possible points have been decided so far.
+  Accuracy = correct picks among results that are final.
+</p>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>Player</th><th>Points</th><th>Correct</th><th>Accuracy</th></tr>
+    {% for b in board %}
+    <tr>
+      <td>{{ b.rank }}</td>
+      <td>{{ b.name }}{% if not b.has_picks %} <span class="muted">(no bracket)</span>{% endif %}</td>
+      <td><strong>{{ b.points }}</strong></td>
+      <td>{{ b.correct }}/{{ b.decided }}</td>
+      <td>{{ '%.0f%%' % b.accuracy if b.accuracy is not none else '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No players yet — <a href="{{ url_for('register') }}">be the first to sign up!</a></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
